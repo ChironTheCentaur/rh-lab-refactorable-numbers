@@ -1,0 +1,17 @@
+RefactorableNumbers (standalone package)
+Copyright 2026 Sky (GitHub: ChironTheCentaur)
+
+The original work in this package (RefactorableFC/, LeanClassics/, RefactorableNumbers.lean, check.py,
+AxiomAudit.lean, PlantedSorry.lean, controls/) is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+`Nat.IsRefactorable`, `Set.partialDensity` and `Set.HasDensity` in RefactorableFC/Defs.lean, the statements of
+`refactorable_hasDensity_zero`, `no_three_consecutive_refactorable` and `zelinsky_refactorable_progression_conjecture`,
+and formal-conjectures' two `test` lemmas in controls/RefactorableFCPlant.lean are copied verbatim from
+google-deepmind/formal-conjectures (FormalConjectures/Wikipedia/RefactorableNumber.lean and the files defining the
+density notions, commit ea8e3e19), Copyright The Formal Conjectures Authors, licensed under the Apache License,
+Version 2.0.
+
+Zeta23/ is a subset of zeta-23-lean, Copyright 2026 Anthropic, PBC, licensed under the Apache License, Version 2.0
+(LICENSE.zeta23, NOTICE.zeta23), as ported to Lean v4.35.0 / Mathlib 56a005855ea1. It is not relicensed.
+
+Mathlib and the Lean toolchain packages are fetched at build time and are not included.
