@@ -1,5 +1,9 @@
-import RefactorableFC.Defs
-import LeanClassics.OmegaNormalOrder
+module
+
+public import RefactorableFC.Defs
+public import LeanClassics.OmegaNormalOrder
+
+
 
 /-!
 # Kennedy–Cooper (1990): refactorable numbers have natural density 0, in formal-conjectures' wording
@@ -19,6 +23,8 @@ Proof (unconditional; Turán's variance bound is the only analytic input).
    `b ≤ B` and `ω(a) < K`. So the count is at most `N/2^K + 2N/(B+1) + B(ε N + Y)`, and `K`, `B`, `ε`, `N` are
    chosen so each term is below `δ N / 4`.
 -/
+
+@[expose] public section
 
 open Finset Filter Real
 open scoped ArithmeticFunction.omega

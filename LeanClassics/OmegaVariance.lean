@@ -1,4 +1,8 @@
-import LeanClassics.OmegaSum
+module
+
+public import LeanClassics.OmegaSum
+
+
 
 /-!
 # The variance of `ω(n)`: `∑_{n ≤ N} (ω(n) − log log N)² = O(N log log N)`
@@ -17,6 +21,8 @@ Proof. `ω(n)² = ∑_{p, q ≤ N} [p ∣ n][q ∣ n]` for `n ≤ N`, and `#{n �
 with explicit error (`MertensSecond.sum_inv_prime_explicit`) bounds `S − L`, and
 `π(N) ≤ (2 log 4 + 2) N / log N` (`OmegaSum.primeCounting_le`) with `L ≤ log N`.
 -/
+
+@[expose] public section
 
 open Real Finset
 

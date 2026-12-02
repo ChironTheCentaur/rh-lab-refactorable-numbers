@@ -1,5 +1,9 @@
-import RefactorableFC.Ljunggren.Pell
-import Mathlib.Data.ZMod.Basic
+module
+
+public import RefactorableFC.Ljunggren.Pell
+public import Mathlib.Data.ZMod.Basic
+
+
 
 /-!
 # Covering congruences for `P n = □` (rung L2)
@@ -7,6 +11,8 @@ import Mathlib.Data.ZMod.Basic
 Luo–Lin, Lemma 3.1: if `n` is odd and `P n` is a perfect square then `n ≡ ±1, ±7 (mod 840)`.
 The eleven moduli of the paper are checked by the kernel (`decide +kernel`, no `native_decide`).
 -/
+
+@[expose] public section
 
 namespace RefactorableFC.LjunggrenProof
 

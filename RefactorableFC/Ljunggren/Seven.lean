@@ -1,14 +1,21 @@
-import RefactorableFC.Ljunggren.Pell
-import Mathlib.Tactic.NormNum.Prime
-import Mathlib.RingTheory.Int.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.IntervalCases
+module
+
+public import Mathlib.Algebra.Order.Ring.Abs
+public import RefactorableFC.Ljunggren.Pell
+public import Mathlib.Tactic.NormNum.Prime
+public import Mathlib.RingTheory.Int.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.IntervalCases
+
+
 
 /-!
 # `P n = □` with `n ≡ ±7 (mod 840)` (rung L4a)
 
 Luo–Lin, Lemmas 5.1 and 5.2.
 -/
+
+@[expose] public section
 
 namespace RefactorableFC.LjunggrenProof
 

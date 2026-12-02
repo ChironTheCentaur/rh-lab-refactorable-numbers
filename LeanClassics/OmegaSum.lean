@@ -1,5 +1,9 @@
-import LeanClassics.RatioSums
-import LeanClassics.MertensSecond
+module
+
+public import LeanClassics.RatioSums
+public import LeanClassics.MertensSecond
+
+
 
 /-!
 # `∑_{n ≤ N} ω(n) = N log log N + B N + O(N / log N)`
@@ -15,6 +19,8 @@ Proof. `ω(n) = ∑_{d ∣ n} [d prime]`, so `∑_{n ≤ N} ω(n) = ∑_{p ≤ N
 `Chebyshev.pi_le_log4_mul_div`). Mertens' second theorem with explicit error
 (`MertensSecond.sum_inv_prime_explicit`) finishes.
 -/
+
+@[expose] public section
 
 open Real Finset
 

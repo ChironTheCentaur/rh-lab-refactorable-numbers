@@ -1,12 +1,18 @@
-import Mathlib.NumberTheory.Pell
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.NumberTheory.Pell
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Linarith
+
+
 
 /-!
 # Pell sequences for Ljunggren's theorem (rung L1)
 
 `Q n + P n √2 = (1 + √2) ^ n` for `n : ℤ`, following Luo–Lin, Proc. AMS 154 (2026), §2.
 -/
+
+@[expose] public section
 
 namespace RefactorableFC.LjunggrenProof
 

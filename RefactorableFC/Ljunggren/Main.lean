@@ -1,6 +1,10 @@
-import RefactorableFC.Ljunggren.Jacobi
-import RefactorableFC.Ljunggren.Seven
-import RefactorableFC.NoThree
+module
+
+public import RefactorableFC.Ljunggren.Jacobi
+public import RefactorableFC.Ljunggren.Seven
+public import RefactorableFC.NoThree
+
+
 
 /-!
 # Ljunggren's theorem (rung L4b): assembly
@@ -8,6 +12,8 @@ import RefactorableFC.NoThree
 Luo–Lin Lemma 4.2, Corollary 4.3, and the final deduction: the only solutions of `P n = □`
 with `n` odd are `n = ±1, ±7`, so `x ^ 2 + 1 = 2 y ^ 4` forces `x ∈ {1, 239}`.
 -/
+
+@[expose] public section
 
 namespace RefactorableFC.LjunggrenProof
 

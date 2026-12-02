@@ -1,1 +1,4 @@
-import RefactorableFC
+module
+
+public import RefactorableFC
+

@@ -1,6 +1,10 @@
-import RefactorableFC.Ljunggren.Sieve
-import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
-import Mathlib.Tactic.NormNum.LegendreSymbol
+module
+
+public import RefactorableFC.Ljunggren.Sieve
+public import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
+public import Mathlib.Tactic.NormNum.LegendreSymbol
+
+
 
 /-!
 # Luo–Lin Theorem 1.1 (rung L3)
@@ -8,6 +12,8 @@ import Mathlib.Tactic.NormNum.LegendreSymbol
 If `n = 1 + λ k` with `k > 0`, `k ≡ 9 (mod 12)` and `λ ≡ -8 (mod 24)`, then
 `J(P n | R k) = -1`, where `R k = 8 P k ^ 2 - 4 P k - 1`.
 -/
+
+@[expose] public section
 
 namespace RefactorableFC.LjunggrenProof
 

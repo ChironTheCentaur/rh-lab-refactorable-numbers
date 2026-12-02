@@ -1,4 +1,8 @@
-import RefactorableFC.Defs
+module
+
+public import RefactorableFC.Defs
+
+
 
 /-!
 # No three consecutive refactorable numbers, from Ljunggren's theorem
@@ -8,6 +12,8 @@ then `n+1 = x²` with `x` odd and `x² + 1 = 2 w⁴`. Ljunggren's theorem (1942;
 solutions in positive integers are `x = 1` and `x = 239`; both fail. Ljunggren's theorem is taken here as the named
 hypothesis `Ljunggren`; everything else is proved. Pricing of Ljunggren itself: `LJUNGGREN_PRICE.md`.
 -/
+
+@[expose] public section
 
 namespace RefactorableFC
 

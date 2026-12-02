@@ -1,4 +1,9 @@
-import RefactorableNumbers
+module
+
+public import RefactorableNumbers
+
+
+@[expose] public section
 
 #print axioms Nat.IsRefactorable
 #print axioms Nat.instDecidablePredIsRefactorable

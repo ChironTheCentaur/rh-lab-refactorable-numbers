@@ -1,4 +1,8 @@
-import RefactorableFC.Defs
+module
+
+public import RefactorableFC.Defs
+
+
 
 /-!
 # Zelinsky's Conjecture 32 (2002) in formal-conjectures' wording
@@ -10,6 +14,8 @@ FC (`FormalConjectures/Wikipedia/RefactorableNumber.lean`, `ea8e3e19`, category 
 Proof. Take a prime `q ≡ 1 (mod m)` with `q > n₀` (Mathlib, `Nat.exists_prime_gt_modEq_one`) and
 `n = n₀ · q^(q-1)`. Since `q ∤ n₀`, `d(n) = d(n₀) · q`, which divides `n₀ · q^(q-1)`; and `q^(q-1) ≡ 1 (mod m)`.
 -/
+
+@[expose] public section
 
 namespace RefactorableFC
 

@@ -1,4 +1,8 @@
-import RefactorableFC.Ljunggren.Main
+module
+
+public import RefactorableFC.Ljunggren.Main
+
+
 
 /-!
 # No three consecutive refactorable numbers, unconditionally
@@ -7,6 +11,8 @@ formal-conjectures' `no_three_consecutive_refactorable` (`ea8e3e19`), statement 
 discharging the Ljunggren hypothesis of `no_three_consecutive_refactorable_of_ljunggren` with
 `LjunggrenProof.ljunggren` (Luo–Lin's elementary proof, `RefactorableFC/Ljunggren/`).
 -/
+
+@[expose] public section
 
 namespace RefactorableFC
 

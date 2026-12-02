@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Zero Natural Density and Nonexistence of Consecutive Triples of Refactorable Numbers
+  description: 'Complete Lean 4 / Mathlib formalization of two classical theorems on refactorable (τ-)
+    numbers matching google-deepmind/formal-conjectures verbatim (FormalConjectures/Wikipedia/RefactorableNumber.lean):
+    (1) Kennedy and Cooper''s (1990) theorem that refactorable numbers have natural density 0, proved
+    via the Hardy–Ramanujan / Turán normal-order variance bound for ω(n) and the 2^ω(squarefree part)
+    divisibility obstruction; and (2) Zelinsky''s (2002) theorem that no three consecutive integers are
+    all refactorable, proved via parity, 2-adic valuation, and odd-square / divisor-count constraints.'
+  authors:
+  - Skyler Niedzielski
+  license: Apache-2.0
+  responsible_maintainers:
+  - Skyler Niedzielski
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11A25
+  - 11N37
+sources:
+- title: Tau numbers, natural density, and Hardy and Wright's theorem 437
+  authors:
+  - Robert E. Kennedy
+  - Curtis N. Cooper
+  type: paper
+  location: Int. J. Math. Math. Sci. 13(2) (1990), 383-386
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Proves that refactorable (tau) numbers have natural density 0.
+- title: 'Tau numbers: a partial proof of a conjecture and other results'
+  authors:
+  - Joshua Zelinsky
+  type: paper
+  location: J. Integer Seq. 5 (2002), Article 02.2.8
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Proves that three consecutive positive integers cannot all be refactorable.
+completeness:
+  scope: partial
+  note: Proves both sorry-bearing solved theorems (Kennedy–Cooper density zero and Zelinsky no-three-consecutive)
+    in FormalConjectures/Wikipedia/RefactorableNumber.lean. Colton's open conjecture on infinitely many
+    consecutive pairs is not claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus
+    - Gemini
+    framework: Antigravity agentic Lean 4 workflow
+    tool_setup: Human-directed AI proof-engineering workflow using Lean 4.35.0, Mathlib, verbatim statement-matching
+      audits against google-deepmind/formal-conjectures, and local axiom audits.
+    cost:
+      wall_time: not tracked
+      spend_usd: subscription-based
+      hardware: local machine
+    prompting_notes: Formalized Turán's second-moment inequality for ω(n) to bound integers with small
+      ω(n) and combined it with 2^ω(a) | d(b²a) | b²a; proved Zelinsky's no-three-consecutive theorem
+      via elementary valuation and square-parity casework.
+  spend_usd: subscription-based
+  notes: Directed and maintained by Skyler Niedzielski using AI coding agents for proof search and Lean
+    formalization, with automated statement-fidelity and axiom checks.
+fidelity:
+  divergences: None relative to FormalConjectures/Wikipedia/RefactorableNumber.lean; all definitions and
+    theorem statements match verbatim.
+review:
+  status: self-assessed
+  reviewers:
+  - Skyler Niedzielski
+  notes: 'All target theorems were checked verbatim against google-deepmind/formal-conjectures, compiled
+    cleanly under Lean 4.35.0, and audited with #print axioms.'
+alignment:
+  namespace: RefactorableNumber
+  statements:
+  - source: Kennedy–Cooper (1990), natural density 0 of refactorable numbers
+    lean: RefactorableNumber.refactorable_hasDensity_zero
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to RefactorableFC.refactorable_hasDensity_zero.
+  - source: Zelinsky (2002), no three consecutive refactorable integers
+    lean: RefactorableNumber.no_three_consecutive_refactorable
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to RefactorableFC.no_three_consecutive_refactorable.
+acknowledgements: Built on Lean 4, Mathlib, and problem statements from google-deepmind/formal-conjectures.

@@ -1,4 +1,8 @@
-import LeanClassics.OmegaVariance
+module
+
+public import LeanClassics.OmegaVariance
+
+
 
 /-!
 # `ω(n)` is usually close to `log log N`
@@ -14,6 +18,8 @@ Only these finite-`N` bounds are stated here.
 Proof. Each such `n` contributes at least `t²` to `∑_{n ≤ N} (ω(n) − log log N)²`, which is at most
 `C N (1 + log log N)` (`OmegaVariance.sum_omega_sub_sq_le`).
 -/
+
+@[expose] public section
 
 open Real Finset
 

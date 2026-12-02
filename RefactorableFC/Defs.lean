@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+
 
 /-!
 # formal-conjectures' refactorable and density definitions, copied verbatim
@@ -9,6 +13,8 @@ The Formal Conjectures Authors. They are declared in the same namespaces (`Nat`,
 statements in this package are token-for-token FC's. formal-conjectures is on another Lean toolchain and cannot be
 imported; this package must not be imported together with it.
 -/
+
+@[expose] public section
 
 open Filter
 open scoped Topology
