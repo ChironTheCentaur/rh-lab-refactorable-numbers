@@ -3,11 +3,12 @@ version: v0.4
 project:
   name: Zero Natural Density and Nonexistence of Consecutive Triples of Refactorable Numbers
   description: 'Complete Lean 4 / Mathlib formalization of two classical theorems on refactorable (τ-)
-    numbers matching google-deepmind/formal-conjectures verbatim (FormalConjectures/Wikipedia/RefactorableNumber.lean):
-    (1) Kennedy and Cooper''s (1990) theorem that refactorable numbers have natural density 0, proved
-    via the Hardy–Ramanujan / Turán normal-order variance bound for ω(n) and the 2^ω(squarefree part)
-    divisibility obstruction; and (2) Zelinsky''s (2002) theorem that no three consecutive integers are
-    all refactorable, proved via parity, 2-adic valuation, and odd-square / divisor-count constraints.'
+    numbers matching google-deepmind/formal-conjectures verbatim (FormalConjectures/Wikipedia/RefactorableNumber.lean,
+    commit ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8): (1) Kennedy and Cooper''s (1990) theorem that refactorable
+    numbers have natural density 0, proved via the Hardy–Ramanujan / Turán normal-order variance bound
+    for ω(n) and the 2^ω(squarefree part) divisibility obstruction; and (2) Zelinsky''s (2002) theorem
+    that no three consecutive integers are all refactorable, proved unconditionally by also formalizing
+    Ljunggren''s theorem on x² + 1 = 2y⁴ following the elementary proof of Luo and Lin (2026).'
   authors:
   - Skyler Niedzielski
   license: Apache-2.0
@@ -37,6 +38,16 @@ sources:
   relationship: formalizes
   author_endorsement: not-contacted
   note: Proves that three consecutive positive integers cannot all be refactorable.
+- title: An elementary proof of Ljunggren's theorem on x^2 + 1 = 2y^4
+  authors:
+  - M. Luo
+  - L. Lin
+  type: paper
+  location: Proceedings of the American Mathematical Society 154 (2026), 989-996
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Elementary proof of Ljunggren's Diophantine theorem x^2 + 1 = 2y^4 (x ∈ {1, 239}), formalized
+    in RefactorableFC/LjunggrenProof.lean to make Zelinsky's no-three-consecutive theorem completely unconditional.
 completeness:
   scope: partial
   note: Proves both sorry-bearing solved theorems (Kennedy–Cooper density zero and Zelinsky no-three-consecutive)
@@ -59,20 +70,22 @@ automation:
       spend_usd: subscription-based
       hardware: local machine
     prompting_notes: Formalized Turán's second-moment inequality for ω(n) to bound integers with small
-      ω(n) and combined it with 2^ω(a) | d(b²a) | b²a; proved Zelinsky's no-three-consecutive theorem
-      via elementary valuation and square-parity casework.
+      ω(n) and combined it with 2^ω(a) | d(b²a) | b²a for Kennedy–Cooper; formalized Zelinsky's reduction
+      together with Luo–Lin (2026)'s elementary proof of Ljunggren's equation x² + 1 = 2y⁴ for no three
+      consecutive refactorable numbers.
   spend_usd: subscription-based
   notes: Directed and maintained by Skyler Niedzielski using AI coding agents for proof search and Lean
     formalization, with automated statement-fidelity and axiom checks.
 fidelity:
-  divergences: None relative to FormalConjectures/Wikipedia/RefactorableNumber.lean; all definitions and
-    theorem statements match verbatim.
+  divergences: None relative to FormalConjectures/Wikipedia/RefactorableNumber.lean at commit ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8;
+    `Nat.IsRefactorable`, `Set.partialDensity`, `Set.HasDensity`, and both theorem statements match verbatim.
 review:
   status: self-assessed
   reviewers:
   - Skyler Niedzielski
-  notes: 'All target theorems were checked verbatim against google-deepmind/formal-conjectures, compiled
-    cleanly under Lean 4.35.0, and audited with #print axioms.'
+  notes: 'Both target theorems were checked verbatim against google-deepmind/formal-conjectures at commit
+    ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8, compiled cleanly under Lean 4.35.0, and audited with #print
+    axioms.'
 alignment:
   namespace: RefactorableNumber
   statements:
@@ -87,3 +100,16 @@ alignment:
     status: proved
     note: Delegates to RefactorableFC.no_three_consecutive_refactorable.
 acknowledgements: Built on Lean 4, Mathlib, and problem statements from google-deepmind/formal-conjectures.
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8/FormalConjectures/Wikipedia/RefactorableNumber.lean
+  relationship: builds-on
+  note: Reproduces `Nat.IsRefactorable`, `refactorable_hasDensity_zero`, and `no_three_consecutive_refactorable`
+    verbatim.
+- id: https://github.com/anthropics/zeta-23-lean/tree/e1a4e6508154ea59f030480661590a9fe3018011
+  relationship: adapts
+  note: Adapts a subset of Anthropic PBC's zeta-23-lean (Apache-2.0, `Zeta23/`), ported to Lean v4.35.0
+    / Mathlib `56a005855ea1`, for analytic number theory, explicit-formula, and zeta-function infrastructure.
+- id: https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/6a380f0c4658c04a420a9eb00b1ed62a1e3fde01
+  relationship: adapts
+  note: Transitively adapts modules from PrimeNumberTheoremAnd (Apache-2.0, tag v4.32.2) included under
+    `Zeta23/FromPNTPlus/` via zeta-23-lean, preserving upstream file notices and commit provenance.
