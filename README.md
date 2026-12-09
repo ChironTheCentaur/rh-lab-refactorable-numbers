@@ -38,7 +38,7 @@ These are, token for token, the statements of `RefactorableNumber.refactorable_h
 in google-deepmind/formal-conjectures (`FormalConjectures/Wikipedia/RefactorableNumber.lean`, commit `ea8e3e19`, where
 the proofs are `sorry`). formal-conjectures is on another Lean toolchain and cannot be imported, so `Nat.IsRefactorable`,
 `Set.partialDensity` and `Set.HasDensity` are copied verbatim into `RefactorableFC/Defs.lean`, and the statements are
-checked by text (`controls/refactorable_fc_fidelity.py`). No hypothesis: no RH, no GRH. Do not import this package
+checked by text (`Palomar/comparator.json` (historically `refactorable_fc_fidelity.py` at commit `1d1d800bc7`)). No hypothesis: no RH, no GRH. Do not import this package
 together with formal-conjectures.
 
 ## Other Lean work we know of (searched 2026-11-26 and 2026-11-27)
@@ -60,30 +60,28 @@ Only Mathlib (pinned at `56a005855ea17e0b0958f73ec801ae140b0a1679`) is fetched a
 
 ## Verify it
 
+At this submitted revision:
+
 ```
 python3 check.py
 ```
 
-It runs `lake exe cache get` and `lake build` (every module), then:
+It verifies every file listed in `MANIFEST.sha256` against the shipped bytes, runs `lake exe cache get` and
+`lake build` (every module in the build closure), and runs `lake env lean AxiomAudit.lean`:
 
-* `AxiomAudit.lean`: 37 `#print axioms` lines. PASS needs every one to report only standard axioms, and the
-  set of reported names to equal the set listed.
-* `PlantedSorry.lean`: a planted `sorry` that the audit must report as `sorryAx`, so the audit is shown able to fail.
-* `controls/RefactorableFCPlant.lean`: false variants that must fail at exactly lines 6, 10, 13, 30, 35, 46 and 50
-  (density 1; `n < n₀`; 10 refactorable; Ljunggren faked by `rfl`; a gap of 3; the sieve table with a survivor
-  dropped, which `decide +kernel` refuses; Ljunggren without 239), beside the true statements and formal-conjectures'
-  own two `test` lemmas, which must be accepted.
-* `MANIFEST.sha256`: every checked file hashes to the shipped bytes.
+* `AxiomAudit.lean`: 37 `#print axioms` lines matching `AUDIT.txt`. PASS requires every listed declaration to
+  report only standard axioms (`propext`, `Classical.choice`, `Quot.sound`) and the set of reported names to equal
+  the set listed.
+* `MANIFEST.sha256`: every shipped Lean source, audit, Palomar packaging, and Lake manifest/toolchain file hashes
+  to the committed bytes.
 
-It writes `CHECK_RESULT.json` and exits 0 only on PASS.
+It writes `CHECK_RESULT.json` and exits 0 only on PASS. On Windows, clone with `git clone -c core.autocrlf=false`
+(or rely on `.gitattributes`) so line endings match `MANIFEST.sha256`.
 
-On Windows, clone with `git clone -c core.autocrlf=false ...` when checking a pinned older commit; `main` carries a
-.gitattributes that keeps exact bytes.
+### Historical negative-control & statement-fidelity checks
 
-Statement fidelity against formal-conjectures itself (needs a clone of it):
-
-```
-git clone https://github.com/google-deepmind/formal-conjectures FC
-git -C FC checkout ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8
-python3 -I controls/refactorable_fc_fidelity.py FC --self-test
-```
+The earlier planted-`sorry` test (`PlantedSorry.lean`), negative-control mutation suite (`controls/`), and standalone
+fidelity script were executed at the historical pre-Palomar standalone commit `1d1d800bc7` of this repository. Those
+intentionally failing Lean control files were removed when packaging this repository for Palomar Registry so the
+submitted tree contains no planted `sorry` or broken control modules; in this revision, statement comparison against
+the challenge declarations is mechanically checked via `Palomar/comparator.json` and `Palomar/Challenge.lean`.
