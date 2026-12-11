@@ -1,6 +1,6 @@
 # Refactorable numbers in Lean 4: density zero, no three consecutive (with Ljunggren's x² + 1 = 2y⁴), and Zelinsky's Conjecture 32
 
-Author: Sky ([@ChironTheCentaur](https://github.com/ChironTheCentaur)). Standalone package, 2026-11-27.
+Author: Skyler Niedzielski ([@ChironTheCentaur](https://github.com/ChironTheCentaur)). Standalone package, 2026-11-27.
 
 > **AI disclosure.** The Lean proofs and this package were written with AI assistance (Claude, by Anthropic), under
 > the author's direction. The results are listed only because the Lean kernel checks them here and `#print axioms`
@@ -33,13 +33,29 @@ theorem RefactorableFC.LjunggrenProof.ljunggren : RefactorableFC.Ljunggren
 3. **Zelinsky's Conjecture 32**: every arithmetic progression containing a refactorable number contains infinitely
    many. Proof: take a prime q ≡ 1 (mod m) with q > n₀ and n = n₀ q^(q−1).
 
-These are, token for token, the statements of `RefactorableNumber.refactorable_hasDensity_zero`,
-`RefactorableNumber.no_three_consecutive_refactorable` and `RefactorableNumber.zelinsky_refactorable_progression_conjecture`
-in google-deepmind/formal-conjectures (`FormalConjectures/Wikipedia/RefactorableNumber.lean`, commit `ea8e3e19`, where
-the proofs are `sorry`). formal-conjectures is on another Lean toolchain and cannot be imported, so `Nat.IsRefactorable`,
-`Set.partialDensity` and `Set.HasDensity` are copied verbatim into `RefactorableFC/Defs.lean`, and the statements are
-checked by text (`Palomar/comparator.json` (historically `refactorable_fc_fidelity.py` at commit `1d1d800bc7`)). No hypothesis: no RH, no GRH. Do not import this package
-together with formal-conjectures.
+These reproduce the statements of `RefactorableNumber.refactorable_hasDensity_zero`,
+`RefactorableNumber.no_three_consecutive_refactorable`, and `RefactorableNumber.zelinsky_refactorable_progression_conjecture`
+in `google-deepmind/formal-conjectures` (`FormalConjectures/Wikipedia/RefactorableNumber.lean`, commit `ea8e3e19`, where
+the proofs are `sorry`). Because `formal-conjectures` targets a different Lean toolchain and cannot be imported here,
+`Nat.IsRefactorable`, `Set.partialDensity`, and `Set.HasDensity` are copied verbatim into `RefactorableFC/Defs.lean`.
+
+Statement-checking scope (separating the Palomar Comparator run from the upstream comparison):
+* **Palomar Comparator (`Palomar/comparator.json`):** mechanically compares exactly **two** declarations between
+  `Palomar/Challenge.lean` and `Palomar/Solution.lean` — `RefactorableNumber.refactorable_hasDensity_zero` and
+  `RefactorableNumber.no_three_consecutive_refactorable` (the two theorems submitted for Palomar registration in
+  `Palomar/formalization.yaml`; Conjecture 32 is intentionally excluded from `Palomar/comparator.json` because prior
+  Lean proof credit belongs to `GuillaumeBAUD-coder/open-math-agents#483`). Comparator checks `Palomar/Challenge.lean`
+  against `Palomar/Solution.lean` and does not fetch or compare upstream `formal-conjectures` files directly.
+* **Upstream statement-matching basis (all three statements, including Conjecture 32):** the token-for-token comparison
+  of all three statements (including `RefactorableFC.zelinsky_refactorable_progression_conjecture`) and supporting
+  definitions against pinned upstream commit `ea8e3e19` was performed in the self-assessed pre-Palomar revision
+  (`1d1d800bc7`) using the historical text-comparison script `refactorable_fc_fidelity.py` together with direct
+  inspection of `RefactorableFC/Defs.lean`, `RefactorableFC/Density.lean`, `RefactorableFC/NoThreeFC.lean`, and
+  `RefactorableFC/Zelinsky.lean`. Separately, `AxiomAudit.lean` verifies at this revision that all 37 audited
+  declarations (including `RefactorableFC.zelinsky_refactorable_progression_conjecture`) depend only on standard Lean
+  axioms (`propext`, `Classical.choice`, `Quot.sound`).
+
+No hypothesis: no RH, no GRH. Do not import this package together with `formal-conjectures`.
 
 ## Other Lean work we know of (searched 2026-11-26 and 2026-11-27)
 
@@ -81,7 +97,10 @@ It writes `CHECK_RESULT.json` and exits 0 only on PASS. On Windows, clone with `
 ### Historical negative-control & statement-fidelity checks
 
 The earlier planted-`sorry` test (`PlantedSorry.lean`), negative-control mutation suite (`controls/`), and standalone
-fidelity script were executed at the historical pre-Palomar standalone commit `1d1d800bc7` of this repository. Those
-intentionally failing Lean control files were removed when packaging this repository for Palomar Registry so the
-submitted tree contains no planted `sorry` or broken control modules; in this revision, statement comparison against
-the challenge declarations is mechanically checked via `Palomar/comparator.json` and `Palomar/Challenge.lean`.
+upstream text-comparison script (`refactorable_fc_fidelity.py`, which compared all three statements including
+Zelinsky's Conjecture 32 against `google-deepmind/formal-conjectures` @ `ea8e3e19`) were executed at the historical
+pre-Palomar standalone commit `1d1d800bc7` of this repository. Those intentionally failing Lean control files were
+removed when packaging this repository for Palomar Registry so the submitted tree contains no planted `sorry` or broken
+control modules; in this revision, `Palomar/comparator.json` mechanically checks the two registered declarations
+(`RefactorableNumber.refactorable_hasDensity_zero` and `RefactorableNumber.no_three_consecutive_refactorable`) between
+`Palomar/Challenge.lean` and `Palomar/Solution.lean`.
